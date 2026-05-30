@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>F4R PRO - SMTP Campaign Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  
+  <div class="app-container">
+    <!-- Sidebar / Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon"><i data-lucide="send"></i></div>
+        <span class="brand-text">F4R PRO</span>
+      </div>
+
+      <nav class="workspace-tabs" role="tablist" aria-label="Dashboard view">
+        <button id="showCampaignView" class="workspace-tab is-active" type="button">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Campaigns</span>
+        </button>
+        <button id="showInboxView" class="workspace-tab" type="button">
+          <i data-lucide="inbox"></i>
+          <span>Inbox</span>
+          <div class="badge-wrapper"><span id="unreadBadge">0</span></div>
+        </button>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <div class="user-profile">
+          <div class="avatar">
+            <i data-lucide="user"></i>
+          </div>
+          <div class="user-info">
+            <span class="user-name">Admin User</span>
+            <span class="user-role">Workspace Owner</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb">
+          <span class="crumb">Dashboard</span>
+          <i data-lucide="chevron-right" class="crumb-separator"></i>
+          <span class="crumb current" id="currentViewTitle">Campaign Settings</span>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" aria-label="Notifications">
+            <i data-lucide="bell"></i>
+          </button>
+          <button class="icon-btn" aria-label="Settings">
+            <i data-lucide="settings"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- CAMPAIGN VIEW -->
+      <main id="campaignView" class="view-container is-active">
+        
+        <div class="campaign-grid">
+          
+          <!-- Composer Panel -->
+          <section class="panel composer-panel scrollable-panel">
+            <div class="panel-header">
+              <div class="header-content">
+                <h1>Campaign Configuration</h1>
+                <p>Pengaturan dasar email blast dan personalisasi konten.</p>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="form-grid">
+                <label class="field">
+                  <span class="field-label"><i data-lucide="type"></i> Subject Email <em>*</em></span>
+                  <input id="subject" type="text" autocomplete="off" placeholder="Masukkan judul email...">
+                  <small>Judul email yang akan muncul di inbox penerima</small>
+                </label>
+
+                <label class="field">
+                  <span class="field-label"><i data-lucide="user-square"></i> Nama Pengirim <em>*</em></span>
+                  <input id="senderName" type="text" autocomplete="off" placeholder="Nama instansi atau panitia...">
+                  <small>Nama yang terlihat sebagai pengirim</small>
+                </label>
+
+                <label class="field">
+                  <span class="field-label"><i data-lucide="layout-template"></i> Template Email <em>*</em></span>
+                  <div class="select-wrapper">
+                    <select id="emailTemplate">
+                      <option value="invitation">Undangan Saja (Teks)</option>
+                      <option value="full">Lengkap (dengan Data & GDrive)</option>
+                    </select>
+                    <i data-lucide="chevron-down" class="select-icon"></i>
+                  </div>
+                  <small>Pilih format isi email yang akan dikirim</small>
+                </label>
+
+                <label class="field">
+                  <span class="field-label"><i data-lucide="mail"></i> Akun SMTP <em>*</em></span>
+                  <div class="select-wrapper">
+                    <select id="smtpAccount"></select>
+                    <i data-lucide="chevron-down" class="select-icon"></i>
+                  </div>
+                  <small>Pilih email pengirim yang aktif</small>
+                </label>
+
+                <label class="field">
+                  <span class="field-label"><i data-lucide="palette"></i> Warna Tema</span>
+                  <div class="color-field">
+                    <div class="color-picker-wrapper">
+                      <input id="themePicker" type="color" aria-label="Pilih warna tema">
+                    </div>
+                    <input id="themeColor" type="text" inputmode="text" placeholder="#2563eb">
+                  </div>
+                  <small>Warna aksen pada template email</small>
+                </label>
+              </div>
+
+              <label class="field textarea-field mt-4">
+                <span class="field-label"><i data-lucide="file-text"></i> Pesan Kustom <em>*</em></span>
+                <textarea id="customMessage" spellcheck="false" placeholder="Tuliskan pesan Anda di sini..."></textarea>
+                <div class="helper-box">
+                  <i data-lucide="info"></i>
+                  <span>Mendukung placeholders: <code class="tag">{{NAMA}}</code> <code class="tag">{{KODEID}}</code> <code class="tag">{{EMAIL}}</code> <code class="tag">{{KATEGORI}}</code> <code class="tag">{{ALAMAT}}</code> <code class="tag">{{LINKDRIVE}}</code></span>
+                </div>
+              </label>
+            </div>
+
+            <hr class="divider">
+
+            <div class="panel-header compact">
+              <div class="header-content">
+                <h2>Daftar Penerima</h2>
+                <p>Kelola data dan prospek target kampanye Anda.</p>
+              </div>
+            </div>
+
+            <div class="card transparent">
+              <div class="list-head">
+                <div class="list-stats">
+                  <div class="stat-badge">
+                    <i data-lucide="users"></i>
+                    <strong id="recipientCount">0 Penerima</strong>
+                  </div>
+                </div>
+                <div style="display:flex; gap:0.5rem;">
+                  <button id="clearAllRecipients" class="btn btn-danger btn-sm" type="button">
+                    <i data-lucide="trash-2"></i>
+                    <span>Hapus Semua</span>
+                  </button>
+                  <button id="addRecipient" class="btn btn-ghost btn-sm" type="button">
+                    <i data-lucide="plus"></i>
+                    <span>Tambah Baris</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="import-box card">
+                <div class="import-info">
+                  <div class="import-icon"><i data-lucide="file-spreadsheet"></i></div>
+                  <div>
+                    <strong>Import Data Sekaligus</strong>
+                    <p>Upload file CSV/XLSX. Header: Nama, Email, Kode ID, Kategori, Alamat, Link Drive.</p>
+                  </div>
+                </div>
+                <div class="import-actions">
+                  <a class="btn btn-outline btn-sm download-link" href="/templates/recipients_template.csv" download>
+                    <i data-lucide="download"></i> Template CSV
+                  </a>
+                  <a class="btn btn-outline btn-sm download-link" href="/templates/recipients_template.xlsx" download>
+                    <i data-lucide="download"></i> Template XLSX
+                  </a>
+                  <button id="uploadData" class="btn btn-primary" type="button">
+                    <i data-lucide="upload-cloud"></i>
+                    <span>Upload Data</span>
+                  </button>
+                  <input id="fileImport" type="file" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+                </div>
+              </div>
+
+              <div id="importPreview" class="import-preview card" hidden></div>
+
+              <div id="recipients" class="recipient-list"></div>
+            </div>
+
+            <hr class="divider">
+
+            <details class="smtp-box card" open>
+              <summary class="smtp-summary">
+                <div class="summary-content">
+                  <div class="summary-icon"><i data-lucide="server"></i></div>
+                  <div class="summary-text">
+                    <span>Pengaturan Akun SMTP</span>
+                    <small>Konfigurasi Host, port, login, dan email pengirim</small>
+                  </div>
+                </div>
+                <i data-lucide="chevron-down" class="expand-icon"></i>
+              </summary>
+              
+              <div class="smtp-content">
+                <div class="smtp-toolbar">
+                  <button id="addSmtp" type="button" class="btn btn-outline">
+                    <i data-lucide="plus-circle"></i> Tambah Akun
+                  </button>
+                  <button id="verifySmtp" type="button" class="btn btn-secondary">
+                    <i data-lucide="shield-check"></i> Cek Koneksi Semua
+                  </button>
+                </div>
+
+                <div id="smtpEditor" class="smtp-editor"></div>
+              </div>
+            </details>
+            
+            <div class="bottom-padding"></div>
+          </section>
+
+          <!-- Preview & Action Panel -->
+          <aside class="panel preview-panel">
+            <div class="sticky-wrapper">
+              
+              <div class="preview-meta">
+                <div class="pulse-indicator">
+                  <span class="pulse-dot"></span>
+                  <span>Live Preview</span>
+                </div>
+                <strong class="pill" id="previewData">Data: -</strong>
+              </div>
+
+              <div class="device-mockup">
+                <div class="mockup-header">
+                  <div class="mockup-camera"></div>
+                  <div class="mockup-speaker"></div>
+                </div>
+                <div class="mockup-screen">
+                  <div class="email-app-header">
+                    <div class="app-nav"><i data-lucide="chevron-left"></i></div>
+                    <div class="app-sender">
+                      <div class="sender-avatar">F</div>
+                      <div class="sender-info">
+                        <span class="sender-name">F4R PRO</span>
+                        <span class="sender-email">sender@example.com</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div id="emailPreview" class="email-preview"></div>
+                </div>
+                <div class="mockup-footer">
+                  <div class="mockup-home"></div>
+                </div>
+              </div>
+
+              <div class="notice-alert">
+                <div class="alert-icon"><i data-lucide="alert-triangle"></i></div>
+                <div class="alert-content">
+                  <strong>Penting!</strong>
+                  <p>Selalu lakukan pengiriman test ke email pribadi Anda terlebih dahulu sebelum memulai blast massal.</p>
+                </div>
+              </div>
+
+              <div class="actions-card card">
+                <label class="field">
+                  <span class="field-label">Email Tujuan Test</span>
+                  <div class="input-with-icon">
+                    <i data-lucide="mail"></i>
+                    <input id="testEmail" type="email" placeholder="nama@email.com">
+                  </div>
+                </label>
+                
+                <div class="action-row">
+                  <button id="sendTest" type="button" class="btn btn-secondary flex-1">
+                    <i data-lucide="send"></i> Kirim Test
+                  </button>
+                  <button id="sendCampaign" type="button" class="btn btn-primary btn-glow flex-1">
+                    <i data-lucide="rocket"></i> Kirim Blast
+                  </button>
+                </div>
+                
+                <div class="status-monitor">
+                  <div class="status-indicator" id="statusIndicator"></div>
+                  <output id="statusLog" class="status-log">Sistem siap digunakan.</output>
+                </div>
+                
+                <div class="run-log card-inner">
+                  <div class="run-log-head">
+                    <div class="log-title"><i data-lucide="activity"></i> <strong>Log Aktivitas</strong></div>
+                    <button id="clearLog" type="button" class="btn btn-ghost btn-xs">Bersihkan</button>
+                  </div>
+                  <ol id="sendLog" class="custom-scrollbar">
+                    <li class="muted">
+                      <div class="log-item empty">
+                        <i data-lucide="clock"></i>
+                        <span>Belum ada aktivitas pengiriman.</span>
+                      </div>
+                    </li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </main>
+
+      <!-- INBOX VIEW -->
+      <section id="inboxView" class="view-container" hidden>
+        <div class="panel inbox-panel">
+          <div class="panel-header">
+            <div class="header-content">
+              <h1>Inbox Email</h1>
+              <p>Pantau balasan email dari penerima kampanye Anda secara real-time.</p>
+            </div>
+          </div>
+
+          <div class="inbox-toolbar card">
+            <div class="filter-group" role="tablist" aria-label="Filter inbox">
+              <button class="filter-button is-active" type="button" data-inbox-filter="all">Semua Pesan</button>
+              <button class="filter-button" type="button" data-inbox-filter="unread">Belum Dibaca</button>
+              <button class="filter-button" type="button" data-inbox-filter="read">Sudah Dibaca</button>
+              <button class="filter-button" type="button" data-inbox-filter="related">Balasan Kampanye</button>
+            </div>
+            <div class="inbox-actions">
+              <output id="inboxStatus" class="inbox-status-badge">Inbox siap.</output>
+              <button id="syncInbox" class="btn btn-primary btn-sm" type="button">
+                <i data-lucide="refresh-cw"></i> Sync Now
+              </button>
+            </div>
+          </div>
+
+          <div class="inbox-layout card">
+            <div class="inbox-sidebar">
+              <div class="inbox-search">
+                <i data-lucide="search"></i>
+                <input type="text" placeholder="Cari pesan..." aria-label="Search inbox">
+              </div>
+              <div id="inboxList" class="inbox-list custom-scrollbar">
+                <div class="empty-state">
+                  <div class="empty-icon"><i data-lucide="inbox"></i></div>
+                  <span>Belum ada email masuk.</span>
+                </div>
+              </div>
+            </div>
+
+            <article id="inboxDetail" class="inbox-detail">
+              <div class="empty-state">
+                <div class="empty-icon"><i data-lucide="mail-open"></i></div>
+                <span>Pilih email dari daftar untuk melihat detail.</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Tab switching logic for the breadcrumb
+    document.getElementById('showCampaignView').addEventListener('click', () => {
+      document.getElementById('currentViewTitle').textContent = 'Campaign Settings';
+    });
+    document.getElementById('showInboxView').addEventListener('click', () => {
+      document.getElementById('currentViewTitle').textContent = 'Inbox Management';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{
+  "campaign": {
+    "subject": "INFORMASI DOKUMEN CFN (CAR FREE NIGHT)",
+    "senderName": "PANPEL CFD PKL 2026",
+    "themeColor": "#9bae62",
+    "smtpAccountId": "system",
+    "customMessage": "\"WAJIB MEMBAWA PLASTIK SAMPAH DAN IKUT BERPERAN AKTIF MENJAGA KEBERSIHAN DI TEMPAT BERJUALAN DENGAN MEMBANTU MEMUNGUT SAMPAH ATAU MENGINGATKAN PEMBELI UNTUK MEMBUANG SAMPAH DI PLASTIK YANG SUDAH DISEDIAKAN PEDAGANG\"",
+    "emailTemplate": "full"
+  },
+  "recipients": [
+    {
+      "name": "",
+      "email": "",
+      "codeId": "PKL-101",
+      "category": "",
+      "address": "",
+      "linkDrive": ""
+    }
+  ],
+  "smtpAccounts": [
+    {
+      "id": "system",
+      "label": "SMTP dari .env",
+      "host": "smtp.gmail.com",
+      "port": 587,
+      "secure": false,
+      "startTls": true,
+      "username": "cfdbogorkab2@gmail.com",
+      "password": "",
+      "fromEmail": "cfdbogorkab2@gmail.com",
+      "replyTo": "cfdbogorkab2@gmail.com"
+    },
+    {
+      "id": "smtp-1779097920149",
+      "label": "Akun SMTP Baru",
+      "host": "",
+      "port": 587,
+      "secure": false,
+      "startTls": true,
+      "username": "",
+      "password": "",
+      "fromEmail": "",
+      "replyTo": ""
+    }
+  ]
+}
